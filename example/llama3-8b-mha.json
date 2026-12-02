@@ -1,0 +1,12 @@
+{
+  "models": [
+     {
+         "name": "llama3-8b-tp4-mha",
+         "trace_file" : "input.csv",
+         "scheduler" : "simple",
+         "scheduler_config": {
+             "max_batch_size": 8  
+          }
+     }
+  ]
+ }

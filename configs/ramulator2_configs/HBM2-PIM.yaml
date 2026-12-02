@@ -1,0 +1,33 @@
+Frontend:
+  impl: GEM5
+
+  Translation:
+    impl: NoTranslation
+    max_addr: 2147483648
+              
+
+MemorySystem:
+  impl: PIMDRAM
+  clock_ratio: 1
+  DRAM:
+    impl: HBM2-PIM
+    org:
+      preset: HBM2_8Gb
+      channel: 1
+    timing:
+      preset: HBM2_2.5Gbps_NPC
+
+  Controller:
+    impl: HBMPIM
+    Scheduler:
+      impl: PIM
+    RefreshManager:
+      impl: AllBankHBM
+      #impl: No
+    plugins:
+    - ControllerPlugin:
+        impl: HBMTraceRecorder
+        path: ./log/attacc_bank/cmd.log
+
+  AddrMapper:
+    impl: RoBaRaCoCh

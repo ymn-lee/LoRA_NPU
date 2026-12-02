@@ -1,0 +1,32 @@
+Frontend:
+  impl: GEM5
+
+  Translation:
+    impl: NoTranslation
+    max_addr: 2147483648
+              
+
+MemorySystem:
+  impl: GenericDRAM
+  clock_ratio: 1
+  DRAM:
+    impl: HBM3
+    org:
+      preset: HBM3_8Gb_2R
+      channel: 1
+    timing:
+      preset: HBM3_6.4Gbps
+
+  Controller:
+    impl: HBM
+    Scheduler:
+      impl: PIM
+    RefreshManager:
+      impl: AllBankHBM
+    plugins:
+    - ControllerPlugin:
+        impl: HBMTraceRecorder
+        path: ./log/base/cmd.log
+
+  AddrMapper:
+    impl: HBM3-Custom

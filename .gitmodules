@@ -1,0 +1,3 @@
+[submodule "extern/ramulator2"]
+	path = extern/ramulator2
+	url = https://github.com/ymn-lee/ramulator2.git
