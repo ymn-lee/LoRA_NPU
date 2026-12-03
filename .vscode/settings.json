@@ -1,0 +1,9 @@
+{
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "C_Cpp.autocomplete": "disabled",
+    "clangd.arguments": [
+        "--compile-commands-dir=build",
+        "--background-index",
+        "--query-driver=/usr/bin/c++"
+    ]
+}
