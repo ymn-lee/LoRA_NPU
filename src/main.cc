@@ -42,8 +42,9 @@ int main(int argc, char** argv) {
   std::string onnxim_path = onnxim_path_env != NULL?
     std::string(onnxim_path_env) : std::string("./");
 
+  const char* log_env = std::getenv("ONNXIM_LOG");
   auto console_sink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
-  auto file_sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>("log/run.log", true);
+  auto file_sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(log_env ? log_env : "log/run.log", true);
   std::vector<spdlog::sink_ptr> sinks{ console_sink,file_sink};
   auto logger = std::make_shared<spdlog::logger>("logger", sinks.begin(), sinks.end());
   spdlog::set_default_logger(logger);

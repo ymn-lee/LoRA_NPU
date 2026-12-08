@@ -23,10 +23,10 @@ MemorySystem:
       impl: PIM
     RefreshManager:
       impl: AllBankHBM
-    plugins:
-    - ControllerPlugin:
-        impl: HBMTraceRecorder
-        path: ./log/base/cmd.log
+    # plugins:
+    # - ControllerPlugin:
+    #     impl: HBMTraceRecorder
+    #     path: ./log/base/cmd.log
 
   AddrMapper:
     impl: RoBaRaCoCh

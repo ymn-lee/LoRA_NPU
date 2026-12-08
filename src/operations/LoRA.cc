@@ -30,10 +30,10 @@ void LoRA::initialize_tiles(MappingTable& mapping_table) {
   _lora_batch = parse_dims(get_attribute("lora_batch"));
   
   Mapping::LoopCounts key{.N = _output_shape[_input_shape.size()-2 + Ndim] * _batch_size,
-                          .C = _lora_a_shape[Mdim],
+                          .C = _lora_a_shape[Cdim_w],
                           .M = _lora_b_shape[Cdim_w],
                           .S = 1,
-                          .R = _lora_a_shape[Cdim_w],
+                          .R = _lora_a_shape[Mdim],
                           .Q = 1,
                           .P = 1,
                           .target_core = target_core};
