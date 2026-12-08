@@ -47,7 +47,6 @@ We have not tested ONNXim on other Linux distributions.
 
 | | TPUv4 | TPUv6e |
 |---|---|---|
-| Config | `configs/SA_config/systolic_ws_128x128_c1_simple_noc_tpuv4_lora64_r16.json` | `configs/SA_config/systolic_ws_256x256_c1_simple_noc_tpuv6_lora64_r16.json` |
 | Systolic array | 128 x 128, 8 MXUs | 256 x 256, 4 MXUs |
 | Peak compute | 275 TFLOPS | 918 TFLOPS |
 | Memory | HBM2, 32 GB | HBM3, 32 GB |
