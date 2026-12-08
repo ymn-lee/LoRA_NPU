@@ -30,10 +30,10 @@ void LoRA::initialize_tiles(MappingTable& mapping_table) {
   _lora_batch = parse_dims(get_attribute("lora_batch"));
   
   Mapping::LoopCounts key{.N = _output_shape[_input_shape.size()-2 + Ndim] * _batch_size,
-                          .C = _lora_a_shape[Mdim],
+                          .C = _lora_a_shape[Cdim_w],
                           .M = _lora_b_shape[Cdim_w],
                           .S = 1,
-                          .R = _lora_a_shape[Cdim_w],
+                          .R = _lora_a_shape[Mdim],
                           .Q = 1,
                           .P = 1,
                           .target_core = target_core};
@@ -102,14 +102,14 @@ void LoRA::initialize_instructions(Tile* tile, Mapping mapping) {
   int lora_rank = _config.lora_rank;
   std::vector<int> lora_idces;
   std::vector<int> CDF_req(_config.num_lora);
-  uint32_t lora_start = tout_n_offset;
+  
+  uint32_t lora_start = 0;
   for(int idx=0; idx<_config.num_lora; idx++){
-    int lora_end = lora_start + _lora_batch[idx];
-    if(lora_start <= tout_n_end && tout_n_offset < lora_end){
-      lora_list.push_back({(uint32_t)idx,
-                              lora_start,
-                              _lora_batch[idx]});
-    }
+    uint32_t lora_end = lora_start + _lora_batch[idx];
+    uint32_t seg_s = std::max<uint32_t>(lora_start, (uint32_t)tout_n_offset);
+    uint32_t seg_e = std::min<uint32_t>(lora_end, (uint32_t)tout_n_end);
+    if (seg_s < seg_e)
+      lora_list.push_back({(uint32_t)idx, seg_s - (uint32_t)tout_n_offset, seg_e - seg_s});
     lora_start = lora_end;
   }
 

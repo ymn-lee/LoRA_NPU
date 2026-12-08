@@ -184,13 +184,15 @@ void MappingTable::lora_mapping(Mapping::LoopCounts &key){
       increase_tile = ceil_div(_config.num_cores, num_tiles);
       tile_I *= increase_tile;
       inner_I = ceil_div(dim_I_padded, tile_I);
-      inner_I -= inner_I & (dim)-1;
+      if (inner_I > dim) inner_I -= inner_I & (dim)-1;
+      inner_I = std::max<uint32_t>(1, inner_I);
       tile_I = ceil_div(dim_I, inner_I);
     }else{
       increase_tile = _config.num_cores - (num_tiles % _config.num_cores);
       tile_I += increase_tile;
       inner_I = ceil_div(dim_I_padded, tile_I);
-      inner_I -= inner_I & (dim)-1;
+      if (inner_I > dim) inner_I -= inner_I & (dim)-1;
+      inner_I = std::max<uint32_t>(1, inner_I);
       tile_I = ceil_div(dim_I, inner_I);
     }
     spad_usage = inner_I * ( (1 * inner_J) + (inner_K * dim_R + dim_R * inner_J) ) * _config.precision; 

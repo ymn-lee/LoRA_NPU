@@ -90,7 +90,8 @@ void LoRA_NPU::initialize_instructions(Tile* tile, Mapping mapping) {
   const uint32_t c_chunks = ceil_div(c_in_loop, core_w);
   const uint32_t m_chunks = ceil_div(m_in_loop, core_w);
 
-  constexpr int interleave_block = 1024;
+  uint32_t chunk_bytes = 32 * 1024;  // 32ch * 1KB
+  const uint32_t interleave_block = chunk_bytes / (lora_rank * _config.precision);
   const uint32_t c_load = std::min(c_in_loop, interleave_block / core_w * core_w);
   const uint32_t c_load_chunks = ceil_div(c_in_loop, c_load);
   const uint32_t m_load = std::min(m_in_loop, interleave_block / core_w * core_w);
