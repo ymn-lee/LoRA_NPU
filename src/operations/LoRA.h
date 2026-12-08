@@ -16,11 +16,20 @@ class LoRA : public Gemm {
   std::vector<uint32_t> _lora_a_shape;
   std::vector<uint32_t> _lora_b_shape;
   std::vector<uint32_t> _lora_batch;
-
+    
   struct LoRASeg{
       uint32_t lora_id;
       uint32_t req_idx;
       uint32_t req_cnt; 
   };
+  struct LoRAGroup { 
+        size_t lora_begin; 
+        size_t lora_end; 
+        uint32_t req_begin; 
+        uint32_t req_end; 
+        uint32_t mxu;
+    };
+  std::vector<LoRASeg> active_lora;
+    
  private:
 };

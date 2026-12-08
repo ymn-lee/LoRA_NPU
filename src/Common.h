@@ -138,6 +138,7 @@ typedef struct {
   bool src_from_accum = false;
   bool zero_init = false;
   bool last_inst = false;
+  int mxu_id = -1;
   Tile* my_tile;
   std::string to_string();
   bool is_pim_cmd() {return pim_cmd; }
@@ -176,6 +177,7 @@ struct Tile {
   bool broadcast_Act=false;
   Act_source act_source;
   bool inst_finished = false;
+  uint32_t mxu_id = 0;
 } ;
 
 uint32_t generate_id();

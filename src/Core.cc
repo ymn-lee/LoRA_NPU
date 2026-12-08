@@ -179,10 +179,11 @@ void Core::cycle() {
         // if(can_issue_compute(inst)){
           if(inst->opcode == Opcode::GEMM_PRELOAD || inst->opcode == Opcode::GEMM || inst->opcode == Opcode::GEMM_OS){
             // for(int rr=0; rr<_config.num_MXU; rr++){
-              ex_rr = (ex_rr + 1) % _config.num_MXU;
-              if(_mxu_inst_queue[ex_rr].size()<mxu_buffer) {
+              uint32_t mxu = (inst->mxu_id >= 0) ? (uint32_t)inst->mxu_id % _config.num_MXU
+                                                 : (ex_rr = (ex_rr + 1) % _config.num_MXU);
+              if(_mxu_inst_queue[mxu].size()<mxu_buffer) {
                 inst->my_tile->live_inst++;
-                _mxu_inst_queue[ex_rr].push_back(std::move(inst));
+                _mxu_inst_queue[mxu].push_back(std::move(inst));
                 issued = true;
                 // break;
               } 

@@ -50,9 +50,13 @@ void SystolicWS::cycle() {
             /* Preload can be hided */
             uint32_t offset = _compute_pipeline[i].back()->compute_size;
             if (front->opcode == Opcode::GEMM_PRELOAD) {
+              auto& prev = _compute_pipeline[i].back();
               // State mul-pre
               offset = MAX(offset, 8);
               offset = MAX(offset, _config.core_config[_id].core_height);
+              if(prev->opcode == Opcode::GEMM_OS){
+                offset = 0;
+              }
               _stat_systolic_preload_issue_count++;
             }else if(front->opcode == Opcode::GEMM_OS){
               auto& prev = _compute_pipeline[i].back();
@@ -61,8 +65,6 @@ void SystolicWS::cycle() {
                 offset += _config.core_config[_id].core_height; // switch WS to OS
               }else{
                 offset = MAX(offset, _config.core_config[_id].core_height);
-                // double buffer : offset = prev->compute_size 
-                // single buffer : offset = prev->compute_size + core_height
               }
             }
             if (_compute_pipeline[i].back()->start_cycle+offset < _core_cycle) {

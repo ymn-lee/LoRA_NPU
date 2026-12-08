@@ -174,10 +174,10 @@ void LoRA::initialize_instructions(Tile* tile, Mapping mapping) {
     std::set<addr_type> lora_a_set;
     std::set<addr_type> lora_b_set;
     for (int iter_l = 0; iter_l < cloop_size * _config.lora_rank; iter_l+=elems_per_access) {
-      uint32_t R = iter_l / cloop_size;
-      uint32_t C = iter_l % cloop_size;
+      uint32_t C = iter_l / _config.lora_rank;
+      uint32_t R = iter_l % _config.lora_rank;
       if (C >= cloop_size) continue;
-      std::vector<uint32_t>  a_index = {R, C};
+      std::vector<uint32_t>  a_index = {C, R};
       lora_a_set.insert(lora_a_addrs[Ls] + make_address(a_index, _lora_a_shape));
     }
     for (int iter_l = 0; iter_l < mloop_size * _config.lora_rank; iter_l+=elems_per_access) {

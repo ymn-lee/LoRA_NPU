@@ -158,13 +158,13 @@ void LanguageModel::initialize_weight(std::vector<std::unique_ptr<Tensor>>& weig
       std::string ffn2_lora_wgt = name_gen(ffn, OperationType::FullyConnected2, "LoRA", ParameterType::Weight);
       for(int i=0; i<_config.num_lora; i++){
         weight_table.push_back(std::move(create_weight(qkv_lora_wgt  + "_A_" + std::to_string(i), {_hidden_size, _config.lora_rank})));
-        weight_table.push_back(std::move(create_weight(qkv_lora_wgt  + "_B_" + std::to_string(i), {_config.lora_rank, _qkv_out_dim})));
-        weight_table.push_back(std::move(create_weight(proj_lora_wgt + "_A_" + std::to_string(i), {_proj_in_dim, _config.lora_rank})));
-        weight_table.push_back(std::move(create_weight(proj_lora_wgt + "_B_" + std::to_string(i), {_config.lora_rank, _hidden_size})));
+        weight_table.push_back(std::move(create_weight(qkv_lora_wgt  + "_B_" + std::to_string(i), {_qkv_out_dim, _config.lora_rank, })));
+        weight_table.push_back(std::move(create_weight(proj_lora_wgt + "_A_" + std::to_string(i), { _proj_in_dim, _config.lora_rank})));
+        weight_table.push_back(std::move(create_weight(proj_lora_wgt + "_B_" + std::to_string(i), {_hidden_size, _config.lora_rank})));
         weight_table.push_back(std::move(create_weight(ffn1_lora_wgt + "_A_" + std::to_string(i), {_hidden_size, _config.lora_rank})));
-        weight_table.push_back(std::move(create_weight(ffn1_lora_wgt + "_B_" + std::to_string(i), {_config.lora_rank, _ffn1_out_dim})));
+        weight_table.push_back(std::move(create_weight(ffn1_lora_wgt + "_B_" + std::to_string(i), {_ffn1_out_dim, _config.lora_rank})));
         weight_table.push_back(std::move(create_weight(ffn2_lora_wgt + "_A_" + std::to_string(i), {_intermediate_size, _config.lora_rank})));
-        weight_table.push_back(std::move(create_weight(ffn2_lora_wgt + "_B_" + std::to_string(i), {_config.lora_rank, _hidden_size})));
+        weight_table.push_back(std::move(create_weight(ffn2_lora_wgt + "_B_" + std::to_string(i), {_hidden_size, _config.lora_rank})));
       }
     }
   }
@@ -215,7 +215,7 @@ void LanguageModel::initialize_model(std::vector<std::unique_ptr<Tensor>>& weigh
     std::map<std::string, std::string> qkv_lora_attr  = {
       {"has_bias", "0"},
     {"input_shape", dims_to_string({num_tokens, _hidden_size})},
-    {"weight_shape", dims_to_string({_config.lora_rank, _hidden_size})},
+    {"weight_shape", dims_to_string({ _hidden_size, _config.lora_rank})},
     {"lora_b_shape", dims_to_string({_qkv_out_dim, _config.lora_rank})},
     {"output_shape", dims_to_string({num_tokens, _qkv_out_dim})},
     {"lora_batch", dims_to_string(lora_batch)}};
@@ -239,7 +239,7 @@ void LanguageModel::initialize_model(std::vector<std::unique_ptr<Tensor>>& weigh
     std::map<std::string, std::string> proj_lora_attr = {
     {"has_bias", "0"},
     {"input_shape", dims_to_string({num_tokens, _proj_in_dim})},
-    {"weight_shape", dims_to_string({_config.lora_rank, _proj_in_dim})},
+    {"weight_shape", dims_to_string({_proj_in_dim, _config.lora_rank})},
     {"lora_b_shape", dims_to_string({_hidden_size, _config.lora_rank})},
     {"output_shape", dims_to_string(act_dim)},
     {"lora_batch", dims_to_string(lora_batch)}};
@@ -251,7 +251,7 @@ void LanguageModel::initialize_model(std::vector<std::unique_ptr<Tensor>>& weigh
     std::map<std::string, std::string> ffn1_lora_attr = {
     {"has_bias", "0"},
     {"input_shape", dims_to_string({num_tokens, _hidden_size})},
-    {"weight_shape", dims_to_string({_config.lora_rank, _hidden_size})},
+    {"weight_shape", dims_to_string({_hidden_size, _config.lora_rank})},
     {"lora_b_shape", dims_to_string({_ffn1_out_dim, _config.lora_rank})},
     {"output_shape", dims_to_string({num_tokens, _ffn1_out_dim})},
     {"lora_batch", dims_to_string(lora_batch)}};
@@ -268,7 +268,7 @@ void LanguageModel::initialize_model(std::vector<std::unique_ptr<Tensor>>& weigh
     std::map<std::string, std::string> ffn2_lora_attr = {
     {"has_bias", "0"},
     {"input_shape", dims_to_string({num_tokens, _intermediate_size})},
-    {"weight_shape", dims_to_string({_config.lora_rank, _intermediate_size})},
+    {"weight_shape", dims_to_string({ _intermediate_size, _config.lora_rank})},
     {"lora_b_shape", dims_to_string({_hidden_size, _config.lora_rank})},
     {"output_shape", dims_to_string({num_tokens, _hidden_size})},
     {"lora_batch", dims_to_string(lora_batch)}};
